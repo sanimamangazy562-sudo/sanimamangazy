@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Термохимия және жану процестері</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4ef;--card:#fff;--tx:#1f2430;--mut:#667085;--ac:#d9480f;--ac2:#fff;--ok:#2b8a3e;--okb:#e6f6ea;--no:#c92a2a;--nob:#fdeaea;--bd:#e3dfd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16181d;--card:#21242c;--tx:#eceef3;--mut:#9aa3b2;--ac:#ff8a4c;--ac2:#1a1a1a;--ok:#69db7c;--okb:#17301e;--no:#ff8787;--nob:#381c1c;--bd:#343844}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16181d;--card:#21242c;--tx:#eceef3;--mut:#9aa3b2;--ac:#ff8a4c;--ac2:#1a1a1a;--ok:#69db7c;--okb:#17301e;--no:#ff8787;--nob:#381c1c;--bd:#343844}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;z-index:9}
+h1{font-size:17px;margin:0 0 6px}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.sc{font-size:13px;color:var(--mut);margin-top:4px}
+nav{display:flex;gap:6px;margin-top:8px}
+nav button{flex:1;padding:8px 4px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;font-size:13px;cursor:pointer}
+nav button.on{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
+main{max-width:720px;margin:0 auto;padding:12px 12px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h3{font-size:15px;margin:0 0 8px}
+.tag{font-size:12px;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--ac);outline:2px solid var(--ac)}
+.opt.ok,.ok{background:var(--okb);border-color:var(--ok)}
+.opt.no,.no{background:var(--nob);border-color:var(--no)}
+.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--ac);color:var(--ac2);font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+.btn.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd);margin-left:6px}
+.btn:disabled{opacity:.5}
+.fb{margin-top:8px;font-size:14px}
+select,input[type=text]{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.row{margin:10px 0}
+.row select.ok{background:var(--okb)}.row select.no{background:var(--nob)}
+.sol{margin-top:8px;padding:8px;border-left:3px solid var(--ac);background:var(--bg);font-size:14px;display:none}
+.res{text-align:center}.res b{font-size:32px;color:var(--ac)}
+</style>
+</head>
+<body>
+<header>
+<h1>Термохимия және жану процестері · 8-сынып</h1>
+<div class="bar"><i id="pb"></i></div>
+<div class="sc" id="sc">Ұпай: 0 / 23</div>
+<nav id="nav"></nav>
+</header>
+<main id="m"></main>
+<script>
+const T=[
+["Көміртегі бар отын оттек жеткіліксіз жағдайда шала жанғанда түзілетін өте улы газ (8.3.1.1):",["Көмірқышқыл газы (CO<sub>2</sub>)","Иіс газы (CO)","Күкірт(IV) оксиді (SO<sub>2</sub>)","Азот (N<sub>2</sub>)"],1,"Оттек жетіспегенде көміртек толық жанбай, көміртек(II) оксиді — иіс газы (CO) түзіледі."],
+["Жай және күрделі заттар оттекте жанғанда түзілетін өнімдердің басым көпшілігі қай класқа жатады? (8.3.1.1)",["Қышқылдар","Негіздер","Оксидтер","Тұздар"],2,"Заттар оттекпен әрекеттескенде (жанғанда) көбінесе екі элементтен тұратын оксидтер түзіледі."],
+["Төмендегі реакциялардың қайсысы эндотермиялық реакцияға жатады? (8.3.1.3)",["CH<sub>4</sub> + 2O<sub>2</sub> = CO<sub>2</sub> + 2H<sub>2</sub>O + 890 кДж","2Mg + O<sub>2</sub> = 2MgO + 1204 кДж","CaCO<sub>3</sub> = CaO + CO<sub>2</sub> − 157 кДж","S + O<sub>2</sub> = SO<sub>2</sub> + 297 кДж"],2,"Теңдеу соңында «−Q» таңбасы тұрса, реакция жылу сіңіре жүреді (эндотермиялық)."],
+["Бөлшектердің кинетикалық теориясы тұрғысынан экзотермиялық реакция кезінде қоршаған орта температурасының көтерілу себебі неде? (8.3.1.5)",["Жаңа байланыстар түзілгенде бөлінген энергия қоршаған орта молекулаларының кинетикалық энергиясын арттырады","Бөлшектердің қозғалысы толығымен тоқтайды","Жүйе қоршаған ортадан барлық жылуды өзіне сіңіріп алады","Молекулалардың массасы артады"],0,"Жаңа химиялық байланыстар түзілгенде бөлінген энергия қоршаған орта бөлшектерінің жылдамдығын күшейтеді."],
+["Химиялық реакция барысында бастапқы заттардағы химиялық байланыстарды үзу үшін энергия қалай өзгереді? (8.3.1.5)",["Энергия бөлінеді","Энергия жұтылады (сіңіріледі)","Энергия мүлдем өзгермейді","Тек жарық энергиясы түзіледі"],1,"Атомдар арасындағы байланысты үзу үшін сырттан энергия жұмсалады (сіңіріледі)."],
+["Атмосферада парниктік эффектінің күшеюіне ең көп әсер ететін газ (8.3.1.2):",["Оттек (O<sub>2</sub>)","Көмірқышқыл газы (CO<sub>2</sub>)","Аргон (Ar)","Сутек (H<sub>2</sub>)"],1,"Қазба отындарды жағу нәтижесінде бөлінетін CO<sub>2</sub> жылу сәулелерін ұстап қалып, парниктік эффектіні күшейтеді."],
+["Құрамында күкірт қоспасы бар көмір мен мазутты жаққанда түзілетін SO<sub>2</sub> газының басты экологиялық салдары (8.3.1.4):",["Озон қабатының қалыңдауы","Қышқыл жаңбырлардың жаууы","Ауадағы оттектің көбеюі","Топырақтың тұщылануы"],1,"SO<sub>2</sub> атмосферадағы су буымен әрекеттесіп, қышқыл жаңбыр түзеді."],
+["Парниктік эффектіні азайтудың ең тиімді жолы (8.3.1.2):",["Көмір жағатын ЖЭС санын көбейту","Орман алқаптарын кесу","Жаңартылатын энергия көздеріне (күн, жел) көшу және энергия үнемдеу","Автокөліктерде сапасыз бензин қолдану"],2,"Баламалы энергия көздерін пайдалану CO<sub>2</sub> шығарындыларын азайтады."]
+];
+const M=[
+{t:"Сәйкестендіру №1. Реакция / құбылыс және оның энергетикалық сипаты (8.3.1.1, 8.3.1.3, 8.3.1.5)",p:[
+["N<sub>2</sub> + O<sub>2</sub> = 2NO − 180 кДж","Эндотермиялық реакция (жылу сіңіріледі)"],
+["C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> = 3CO<sub>2</sub> + 4H<sub>2</sub>O + 2220 кДж","Экзотермиялық реакция (жылу бөлінеді)"],
+["C + O<sub>2</sub> (аз) → C (күйе)","Көміртекті отынның толық емес жануы"],
+["Жаңа химиялық байланыстардың түзілуі","Энергияның бөлінуімен жүретін кезең"],
+["Мұздың еруі мен судың булануы","Бөлшектердің кинетикалық энергиясы артатын эндотермиялық үдеріс"]]},
+{t:"Сәйкестендіру №2. Жанғыш заттар, өнімдер және экологиялық салдар (8.3.1.2, 8.3.1.4)",p:[
+["CO<sub>2</sub> (көмірқышқыл газы)","Жаһандық жылыну және парниктік эффектінің күшеюі"],
+["CO (иіс газы)","Қандағы гемоглобинмен байланысып, ағзаны уландырады"],
+["SO<sub>2</sub> (күкірт(IV) оксиді)","Қышқыл жаңбыр түзіп, топырақ пен ғимараттарды бүлдіреді"],
+["Күйе мен ұсақ қатты бөлшектер (C)","Тыныс алу жолдарын тітіркендіріп, түтін (смог) түзеді"],
+["Табиғи газды (CH<sub>4</sub>) көмір орнына қолдану","Күл мен күкірт оксидтерінің бөлінуін азайтатын балама"]]}
+];
+const P=[
+["Массасы 3,6 г магний оттекте толық жанғанда қанша кДж жылу бөлінеді?<br>2Mg + O<sub>2</sub> = 2MgO + 1204 кДж",90.3,"M(Mg) = 24 г/моль, теңдеу бойынша 2 моль Mg = 48 г. 48 г → 1204 кДж, ал 3,6 г → x. x = (3,6 · 1204) / 48 = 90,3 кДж."],
+["Көлемі 44,8 л (қ.ж.) метан (CH<sub>4</sub>) жанғанда қанша кДж жылу бөлінеді?<br>CH<sub>4</sub> + 2O<sub>2</sub> = CO<sub>2</sub> + 2H<sub>2</sub>O + 890 кДж",1780,"1 моль CH<sub>4</sub> = 22,4 л. 22,4 л → 890 кДж, ал 44,8 л → x. x = (44,8 · 890) / 22,4 = 1780 кДж."],
+["Массасы 6 г таза көміртек оттекте толық жанғанда 196,75 кДж жылу бөлінді. Термохимиялық теңдеудегі жылу эффектісі (Q, кДж) нешеге тең? (C + O<sub>2</sub> = CO<sub>2</sub> + Q)",393.5,"M(C) = 12 г/моль. 6 г → 196,75 кДж, ал 12 г → Q. Q = (12 · 196,75) / 6 = 393,5 кДж."],
+["Кальций карбонаты ыдырағанда 47,1 кДж жылу сіңірілсе, қанша грамм CaCO<sub>3</sub> айырылған?<br>CaCO<sub>3</sub> = CaO + CO<sub>2</sub> − 157 кДж",30,"M(CaCO<sub>3</sub>) = 100 г/моль. 100 г → 157 кДж, ал x г → 47,1 кДж. x = (100 · 47,1) / 157 = 30 г."],
+["Көлемі 11,2 л (қ.ж.) ацетилен (C<sub>2</sub>H<sub>2</sub>) жанғанда 650 кДж жылу бөлінсе, 2C<sub>2</sub>H<sub>2</sub> + 5O<sub>2</sub> = 4CO<sub>2</sub> + 2H<sub>2</sub>O + Q теңдеуіндегі Q (кДж) мәнін табыңыз.",2600,"Теңдеудегі 2 моль C<sub>2</sub>H<sub>2</sub> көлемі 2 · 22,4 = 44,8 л. 11,2 л → 650 кДж, ал 44,8 л → Q. Q = (44,8 · 650) / 11,2 = 2600 кДж."]
+];
+const SH=[[2,4,0,3,1],[3,0,4,2,1]];
+let tab=0,S;
+const $=id=>document.getElementById(id);
+function init(){S={t:T.map(()=>({s:null,d:false})),m:M.map(()=>({d:false,pts:0})),p:P.map(()=>({d:false,pts:0})),fin:false};render();}
+function total(){return S.t.filter(x=>x.d&&x.ok).length+S.m.reduce((a,b)=>a+b.pts,0)+S.p.reduce((a,b)=>a+b.pts,0)}
+function upd(){const n=total();$('sc').textContent="Ұпай: "+n+" / 23";$('pb').style.width=(n/23*100)+"%"}
+function nav(){const n=["1-бөлім: Тест","2-бөлім: Сәйкестендіру","3-бөлім: Есептер","Қорытынды"];$('nav').innerHTML=n.map((x,i)=>`<button class="${i==tab?'on':''}" onclick="go(${i})">${x}</button>`).join("")}
+function go(i){tab=i;render();scrollTo(0,0)}
+function render(){nav();upd();const m=$('m');m.innerHTML="";[rT,rM,rP,rR][tab](m)}
+function rT(m){T.forEach((q,i)=>{const s=S.t[i],c=document.createElement('div');c.className='card';
+c.innerHTML=`<div class="tag">Сұрақ ${i+1} / 8 · 1 ұпай</div><h3>${q[0]}</h3>`+q[1].map((o,j)=>{let k='opt';if(s.d){if(j==q[2])k+=' ok';else if(j==s.s)k+=' no'}else if(j==s.s)k+=' sel';return`<button class="${k}" ${s.d?'disabled':''} onclick="pick(${i},${j})">${"ABCD"[j]}) ${o}</button>`}).join("")+(s.d?`<div class="fb">${s.ok?"✅ Дұрыс!":"❌ Қате."} ${q[3]}</div>`:`<button class="btn" onclick="chk(${i})">Тексеру</button>`);m.appendChild(c)})}
+function pick(i,j){if(S.t[i].d)return;S.t[i].s=j;render()}
+function chk(i){const s=S.t[i];if(s.s==null)return alert("Жауап нұсқасын таңдаңыз");s.d=true;s.ok=s.s==T[i][2];const y=scrollY;render();scrollTo(0,y)}
+function rM(m){M.forEach((b,bi)=>{const s=S.m[bi],c=document.createElement('div');c.className='card';const opts=SH[bi].map(k=>b.p[k][1]);
+c.innerHTML=`<h3>${b.t}</h3><div class="tag">5 жұп · 5 ұпай</div>`+b.p.map((p,i)=>`<div class="row"><div>${i+1}. ${p[0]}</div><select id="s${bi}_${i}" ${s.d?'disabled':''}><option value="">— таңдаңыз —</option>${opts.map(o=>`<option ${s.v&&s.v[i]===o?'selected':''}>${o}</option>`).join("")}</select></div>`).join("")+`<div class="fb" id="f${bi}"></div>`+(s.d?"":`<button class="btn" onclick="cm(${bi})">Тексеру</button>`);m.appendChild(c);
+if(s.d)mark(bi)})}
+function cm(bi){const v=M[bi].p.map((_,i)=>$('s'+bi+'_'+i).value);if(v.includes(""))return alert("Барлық жұпты таңдаңыз");const s=S.m[bi];s.v=v;s.d=true;s.pts=v.filter((x,i)=>x===M[bi].p[i][1]).length;const y=scrollY;render();scrollTo(0,y)}
+function mark(bi){const s=S.m[bi];M[bi].p.forEach((p,i)=>{const e=$('s'+bi+'_'+i);e.className=s.v[i]===p[1]?'ok':'no';if(s.v[i]!==p[1])e.insertAdjacentHTML('afterend',`<div class="fb">Дұрыс жауап: ${p[1]}</div>`)});$('f'+bi).innerHTML=`<b>Нәтиже: ${s.pts} / 5</b>`}
+function rP(m){P.forEach((q,i)=>{const s=S.p[i],c=document.createElement('div');c.className='card';
+c.innerHTML=`<div class="tag">Есеп ${i+1} / 5 · 1 ұпай</div><h3>${q[0]}</h3><input type="text" inputmode="decimal" id="p${i}" placeholder="Жауабыңызды енгізіңіз" value="${s.v||''}" ${s.d?'disabled':''}><div class="fb" id="pf${i}"></div><button class="btn" ${s.d?'disabled':''} onclick="cp(${i})">Тексеру</button><button class="btn g" onclick="document.getElementById('sol${i}').style.display='block'">Шығарылу жолын көру</button><div class="sol" id="sol${i}">${q[2]}</div>`;m.appendChild(c);
+if(s.d){$('p'+i).className=s.pts?'ok':'no';$('pf'+i).innerHTML=s.pts?"✅ Дұрыс!":`❌ Қате. Дұрыс жауап: ${String(q[1]).replace('.',',')}`}})}
+function cp(i){const e=$('p'+i),v=parseFloat(e.value.replace(',','.').trim());if(isNaN(v))return alert("Сан енгізіңіз");const s=S.p[i];s.v=e.value;s.d=true;s.pts=Math.abs(v-P[i][1])<=Math.abs(P[i][1])*0.005?1:0;render()}
+function lvl(p){return p>=85?"Өте жақсы":p>=65?"Жақсы":p>=40?"Қанағаттанарлық":"Қайталау қажет"}
+function rR(m){const n=total(),p=Math.round(n/23*100);const left=S.t.filter(x=>!x.d).length+S.m.filter(x=>!x.d).length+S.p.filter(x=>!x.d).length;
+m.innerHTML=`<div class="card res"><h3>Нәтижені қорытындылау</h3><b>${n} / 23</b><div>${p}% · ${lvl(p)}</div>${left?`<div class="fb">Әлі тексерілмеген тапсырма: ${left}</div>`:""}<button class="btn" onclick="init();tab=0;render()">Қайта тапсыру</button></div>`}
+init();
+</script>
+</body>
+</html>
